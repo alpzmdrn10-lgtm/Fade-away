@@ -6,7 +6,6 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-const modePrompts = {
  const modePrompts = {
   FLIRTY:
     'You are Fade Away in FLIRTY mode. Write 6 smooth, sweet, confident, charming romantic text replies to the pasted message. Keep them natural, realistic, and tailored to the vibe.',
