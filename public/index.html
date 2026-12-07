@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090f" />
+  <title>Fade Away</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1d1035 0%, #09090f 65%);
+      color: #f5f3ff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .container { width: 100%; max-width: 480px; }
+    header { text-align: center; margin-bottom: 24px; }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #e9d5ff, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tagline { color: #a1a1aa; font-size: 0.9rem; margin-top: 6px; letter-spacing: 0.5px; }
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .mode-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      color: #d4d4d8;
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      border-color: #d8b4fe;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      background: rgba(15, 15, 25, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      color: #fff;
+      font-size: 1rem;
+      resize: none;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    textarea:focus { border-color: #a855f7; }
+    #generateBtn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #9333ea, #c026d3);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(147, 51, 234, 0.45);
+    }
+    #generateBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+    #errorBox {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 0.9rem;
+    }
+    #results { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .reply-card {
+      background: rgba(24, 24, 38, 0.95);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .reply-card p { font-size: 0.96rem; line-height: 1.4; color: #f4f4f5; }
+    .copy-btn {
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #e9d5ff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>FADE AWAY</h1>
+      <p class="tagline">Never fumble the reply.</p>
+    </header>
+
+    <div class="modes">
+      <button class="mode-btn active" data-mode="FLIRTY">FLIRTY</button>
+      <button class="mode-btn" data-mode="CLUTCH">CLUTCH</button>
+      <button class="mode-btn" data-mode="TOXIC">TOXIC</button>
+      <button class="mode-btn" data-mode="FREAKY">FREAKY</button>
+      <button class="mode-btn" data-mode="OVERTHINK">OVERTHINK</button>
+    </div>
+
+    <textarea id="messageInput" placeholder="Paste their text or DM here..."></textarea>
+    <button id="generateBtn">GENERATE REPLIES</button>
+    <div id="errorBox"></div>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    let selectedMode = 'FLIRTY';
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const generateBtn = document.getElementById('generateBtn');
+    const messageInput = document.getElementById('messageInput');
+    const resultsDiv = document.getElementById('results');
+    const errorBox = document.getElementById('errorBox');
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMode = btn.dataset.mode;
+      });
+    });
+
+    generateBtn.addEventListener('click', async () => {
+      const message = messageInput.value.trim();
+      errorBox.style.display = 'none';
+      resultsDiv.innerHTML = '';
+
+      if (!message) {
+        errorBox.textContent = 'Paste a text message first so Fade Away knows what to reply to.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'COOKING...';
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message, mode: selectedMode })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Something went wrong');
+
+        data.replies.forEach(reply => {
+          const card = document.createElement('div');
+          card.className = 'reply-card';
+
+          const text = document.createElement('p');
+          text.textContent = reply;
+
+          const copyBtn = document.createElement('button');
+          copyBtn.className = 'copy-btn';
+          copyBtn.textContent = 'Copy';
+          copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(reply);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => (copyBtn.textContent = 'Copy'), 1500);
+          });
+
+          card.appendChild(text);
+          card.appendChild(copyBtn);
+          resultsDiv.appendChild(card);
+        });
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = 'block';
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'GENERATE REPLIES';
+      }
+    });
+  </script>
+</body>
+</html>
