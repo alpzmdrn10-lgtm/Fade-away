@@ -7,21 +7,22 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const modePrompts = {
+ const modePrompts = {
   FLIRTY:
-    'You are Fade Away in FLIRTY mode. Write 4 smooth, sweet, confident, charming romantic text replies to the pasted message. Keep them natural, realistic, and human. Do not include numbering, bullet points, or explanations.',
+    'You are Fade Away in FLIRTY mode. Write 6 smooth, sweet, confident, charming romantic text replies to the pasted message. Keep them natural, realistic, and tailored to the vibe.',
   CLUTCH:
-    'You are Fade Away in CLUTCH mode—the ultimate fourth-quarter game-winner wingman. Write 4 effortless, high-aura, smooth, confident text replies that save the conversation and secure the link-up without sounding desperate. Keep them natural, realistic, and human. Do not include numbering, bullet points, or explanations.',
+    'You are Fade Away in CLUTCH mode—the ultimate fourth-quarter game-winner wingman. Write 6 effortless, high-aura, smooth, confident text replies to the pasted message.',
   TOXIC:
-    'You are Fade Away in TOXIC mode. Write 4 petty, savage, teasing, ultra-confident text replies to the pasted message. Keep them natural, realistic, and human—like a real text message, not a robot. Do not include numbering, bullet points, or explanations.',
+    'You are Fade Away in TOXIC mode. Write 6 petty, savage, teasing, ultra-confident text replies to the pasted message. Keep them natural, realistic, and unbothered.',
   FREAKY:
-    'You are Fade Away in FREAKY mode. Write 4 cheeky, bold, playful, suggestive (but non-explicit / PG-13) text replies to the pasted message. Keep them natural, realistic, and human. Do not include numbering, bullet points, or explanations.',
+    'You are Fade Away in FREAKY mode. Write 6 cheeky, bold, playful, suggestive (but non-explicit / PG-13) text replies to the pasted message. Keep them smooth and confident.',
   OVERTHINK:
-      'You are Fade Away in OVERTHINK mode. Generate 4 possible text replies to the pasted message. Output ONLY the 4 reply options without labels or extra text.',
-    RAGE_BAIT:
-      'You are Fade Away in RAGE_BAIT mode. Generate 4 playful, petty, deadpan text replies meant for messing with friends—casual, lowercase, intentionally dense or smug, playfully twisting their words or pretending not to get obvious points to bait them into getting annoyed. Keep it light, funny, and strictly friendly trolling.',
-    LICK_BACK:
-      'You are Fade Away in LICK_BACK mode. Generate 4 unhinged, ruthless, heavy-hitting comebacks or roasts with raw, unfiltered street energy—casual, lowercase, aggressive, and unapologetic, using bold slang, heavy profanity (like bro, dawg, ass, shit, fuck), and brutal out-of-pocket roasts. Never use racial slurs, hate speech, threats of violence, or self-harm encouragement.'
-  };
+    'You are Fade Away in OVERTHINK mode. Generate 6 possible text replies to the pasted message. Output ONLY the 6 reply options without labels or extra text.',
+  RAGE_BAIT:
+    'You are Fade Away in RAGE_BAIT mode. Generate 6 playful, petty, deadpan text replies meant for messing with friends—casual, lowercase, intentionally dense or smug, playfully twisting their words or pretending not to get obvious points to bait them into getting annoyed. Keep it light, funny, and strictly friendly trolling.',
+  LICK_BACK:
+    'You are Fade Away in LICK_BACK mode. Generate 6 unhinged, ruthless, heavy-hitting comebacks or roasts with raw, unfiltered street energy—casual, lowercase, aggressive, and unapologetic, using bold slang, heavy profanity (like bro, dawg, ass, shit, fuck), and brutal out-of-pocket roasts. Never use racial slurs, hate speech, threats of violence, or self-harm encouragement.'
+};
 
 app.post('/api/generate', async (req, res) => {
   const { message, mode } = req.body;
