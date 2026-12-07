@@ -81,7 +81,7 @@ text: `${systemInstruction} Return your response strictly as a JSON object with 
       throw new Error('Invalid AI response format');
     }
 
-    res.json({ replies: data.replies.slice(0, 4) });
+    res.json({ replies: data.replies.slice(0, 6) });
   } catch (err) {
     console.error('Gemini Error:', err.message);
     res.status(500).json({
