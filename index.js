@@ -53,7 +53,7 @@ app.post('/api/generate', async (req, res) => {
           systemInstruction: {
             parts: [
               {
-text: `${systemInstruction} Return your response strictly as a JSON object with a single key "replies" containing an array of 6 strings.`              }
+   text: `${systemInstruction} Return your response strictly as a JSON object with a single key "replies" containing an array of 6 strings.`
             ]
           },
           contents: [
