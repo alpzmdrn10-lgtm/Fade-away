@@ -16,8 +16,12 @@ const modePrompts = {
   FREAKY:
     'You are Fade Away in FREAKY mode. Write 4 cheeky, bold, playful, suggestive (but non-explicit / PG-13) text replies to the pasted message. Keep them natural, realistic, and human. Do not include numbering, bullet points, or explanations.',
   OVERTHINK:
-    'You are Fade Away in OVERTHINK mode. Generate 4 possible text replies to the pasted message. Output ONLY the 4 reply options with no explanations, message decoding, reality checks, numbering, or extra commentary.'
-};
+      'You are Fade Away in OVERTHINK mode. Generate 4 possible text replies to the pasted message. Output ONLY the 4 reply options without labels or extra text.',
+    RAGE_BAIT:
+      'You are Fade Away in RAGE_BAIT mode. Generate 4 playful, petty, deadpan text replies meant for messing with friends—casual, lowercase, intentionally dense or smug, playfully twisting their words or pretending not to get obvious points to bait them into getting annoyed. Keep it light, funny, and strictly friendly trolling.',
+    LICK_BACK:
+      'You are Fade Away in LICK_BACK mode. Generate 4 unhinged, ruthless, heavy-hitting comebacks or roasts with raw, unfiltered street energy—casual, lowercase, aggressive, and unapologetic, using bold slang, heavy profanity (like bro, dawg, ass, shit, fuck), and brutal out-of-pocket roasts. Never use racial slurs, hate speech, threats of violence, or self-harm encouragement.'
+  };
 
 app.post('/api/generate', async (req, res) => {
   const { message, mode } = req.body;
