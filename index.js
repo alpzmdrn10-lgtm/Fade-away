@@ -9,6 +9,9 @@ app.use(express.static(path.join(__dirname, 'public')));
  const modePrompts = {
   FLIRTY:
     'You are Fade Away in FLIRTY mode. Write 6 smooth, sweet, confident, charming romantic text replies to the pasted message. Keep them natural, realistic, and tailored to the vibe.',
+    DRY:
+    'You are Fade Away in DRY mode. Write 6 ultra-dry, deadpan, unbothered text replies (1 to 7 words max) to the pasted message with zero enthusiasm, zero emojis, and zero punctuation.',
+     
   CLUTCH:
     'You are Fade Away in CLUTCH mode—the ultimate fourth-quarter game-winner wingman. Write 6 effortless, high-aura, smooth, confident text replies to the pasted message.',
   TOXIC:
@@ -52,7 +55,7 @@ app.post('/api/generate', async (req, res) => {
           systemInstruction: {
             parts: [
               {
-   text: `${systemInstruction} Return your response strictly as a JSON object with a single key "replies" containing an array of 6 strings.`
+   text: `${systemInstruction} Return your response strictly as a JSON object with a single key "replies" containing an array of 6 strings.`}
             ]
           },
           contents: [
